@@ -3,7 +3,7 @@ import { FLOOR_HEIGHT, FLOOR_Y, TAGS } from './consts';
 import { BG_SIZE, SPRITES } from './sprites';
 import { addBubbleShape } from './shapes';
 
-const PLAYER_SCALE = 0.7;
+const PLAYER_SCALE = 0.61;
 
 export const addBackground = () => {
   const scale = k.height() / BG_SIZE.height;
@@ -38,7 +38,7 @@ export const addPlayer = () => {
     k.anchor('bot'),
     k.scale(PLAYER_SCALE),
     // Forgiving hitbox: narrower than the sprite and trimmed at the top.
-    k.area({ scale: k.vec2(0.45, 0.8) }),
+    k.area({ scale: k.vec2(0.45, 0.55) }),
     k.body(),
     k.opacity(1),
     k.color(255, 255, 255),
@@ -106,7 +106,7 @@ export const spawnBubble = (x: number, y: number) => {
 };
 
 export const spawnBath = (x: number) =>
-  k.add([k.sprite(SPRITES.bath), k.pos(x, FLOOR_Y), k.anchor('bot'), k.scale(1.8), k.area(), TAGS.bath, TAGS.scroll]);
+  k.add([k.sprite(SPRITES.bath), k.pos(x, FLOOR_Y), k.anchor('bot'), k.scale(0.95), k.area(), TAGS.bath, TAGS.scroll]);
 
 // Little "+1" that floats up and fades.
 export const addFloatingText = (txt: string, x: number, y: number) =>

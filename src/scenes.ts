@@ -52,7 +52,7 @@ export const addStartScene = () =>
     k.add([k.text(title, { size: 100, letterSpacing: -12 }), k.pos(cx, 110), k.anchor('center'), k.color(255, 230, 120)]);
 
     // The story in one picture: giraffe → bath.
-    const girafa = k.add([k.sprite(SPRITES.girafa, { flipX: true }), k.pos(cx - 220, cy + 40), k.anchor('center'), k.scale(1)]);
+    const girafa = k.add([k.sprite(SPRITES.girafa, { flipX: true }), k.pos(cx - 220, cy + 15), k.anchor('center'), k.scale(0.87)]);
     girafa.play('run');
     k.add([k.sprite(SPRITES.bath_lg), k.pos(cx + 240, cy + 60), k.anchor('center'), k.scale(0.5)]);
 
@@ -70,7 +70,7 @@ export const addLoseScene = () =>
     addStaticBackground();
     const cx = k.width() / 2;
 
-    const girafa = k.add([k.sprite(SPRITES.girafa_lg), k.pos(cx, 220), k.anchor('center')]);
+    const girafa = k.add([k.sprite(SPRITES.girafa_lg), k.pos(cx, 220), k.anchor('center'), k.scale(0.85)]);
     girafa.play('sit');
 
     addPanel(cx, 470, 620, 220);
@@ -89,9 +89,11 @@ export const addWinScene = () =>
     addStaticBackground();
     const cx = k.width() / 2;
 
-    k.add([k.sprite(SPRITES.bath_lg), k.pos(cx, 300), k.anchor('center'), k.scale(0.7)]);
-    const girafa = k.add([k.sprite(SPRITES.girafa_lg), k.pos(cx, 230), k.anchor('center'), k.scale(0.8)]);
+    const bath = [k.pos(cx, 280), k.anchor('center'), k.scale(0.7)];
+    k.add([k.sprite(SPRITES.bath_lg), ...bath]);
+    const girafa = k.add([k.sprite(SPRITES.girafa_lg), k.pos(cx, 250), k.anchor('center'), k.scale(0.68)]);
     girafa.play('sit');
+    k.add([k.sprite(SPRITES.bath_front), ...bath]);
 
     addPanel(cx, 565, 440, 210);
     // 1–3 stars = hearts left.

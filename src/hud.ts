@@ -17,12 +17,12 @@ export const addProgressBar = (x: number, y: number, width: number, initial = 0)
     k.color(120, 200, 255),
     k.z(HUD_Z)
   ]);
-  k.add([k.sprite(SPRITES.bath), k.pos(x + width / 2 + 10, y), k.anchor('left'), k.scale(0.7), k.z(HUD_Z)]);
+  k.add([k.sprite(SPRITES.bath), k.pos(x + width / 2 + 10, y), k.anchor('left'), k.scale(0.35), k.z(HUD_Z)]);
   const icon = k.add([
     k.sprite(SPRITES.girafa, { frame: 0, flipX: true }),
-    k.pos(x - width / 2 + width * initial, y + 6),
+    k.pos(x - width / 2 + width * initial, y + 3),
     k.anchor('bot'),
-    k.scale(0.3),
+    k.scale(0.26),
     k.z(HUD_Z + 1)
   ]);
   return (p: number) => {
